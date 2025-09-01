@@ -29,21 +29,21 @@ function handleClick(button, blockId, buttonIndex) {
 
 // Função para salvar o estado dos botões no localStorage
 function saveButtonState(blockId, buttonIndex, isPressed) {
-    const blockState = JSON.parse(localStorage.getItem(blockId)) || {};
+    const blockState = JSON.parse(getItem(blockId)) || {};
     blockState[`button${buttonIndex}`] = isPressed;
-    localStorage.setItem(blockId, JSON.stringify(blockState));
+    setItem(blockId, JSON.stringify(blockState));
 }
 
 // Função para salvar o conteúdo dos campos de texto no localStorage
 function saveInputState(blockId, inputIndex, value) {
-    const blockState = JSON.parse(localStorage.getItem(blockId)) || {};
+    const blockState = JSON.parse(getItem(blockId)) || {};
     blockState[`input${inputIndex}`] = value;
-    localStorage.setItem(blockId, JSON.stringify(blockState));
+    setItem(blockId, JSON.stringify(blockState));
 }
 
 // Função para carregar o estado dos botões e campos de texto do localStorage
 function loadblockState(blockId) {
-    const blockState = JSON.parse(localStorage.getItem(blockId));
+    const blockState = JSON.parse(getItem(blockId));
     if (blockState) {
         const block = document.getElementById(blockId);
         const buttons = block.querySelectorAll("button");
@@ -79,8 +79,6 @@ window.onload = function() {
         'block7', 'block8', 'block9', 'block10', 'block11', 'block12',
         'block13', 'block14', 'block15', 'block16', 'block17', 'block18',
         'block19', 'block20', 'block21', 'block22', 'block23', 'block24',
-        'block25', 'block26', 'block27', 'block28', 'block29', 'block30',
-        'block31', 'block32', 'block33', 'block34', 'block35', 'block36'
     ];
     blockIds.forEach(blockId => {
         loadblockState(blockId);
